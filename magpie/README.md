@@ -6,6 +6,10 @@ About twenty minutes for one run. After the seventh sector you can fly on, and i
 
 ## Play
 
+**Play it in the browser: https://bogdan-d.github.io/slop-games/magpie/**
+
+Or build it yourself:
+
 ```sh
 npm install
 npm run dev      # http://localhost:5173

@@ -6,6 +6,10 @@ You are something large and soft with eight careful hands. You wake up in a fire
 
 ## Play
 
+**Play it in the browser: https://bogdan-d.github.io/slop-games/lived/**
+
+Or build it yourself:
+
 ```sh
 npm install
 npm run build      # writes dist/index.html, one self-contained file: open it in a browser

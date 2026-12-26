@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>slop-games</title>
+<meta name="description" content="Two short games to play in the browser: LIVED and Magpie.">
+<link rel="icon" href="assets/icon.svg">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; display: grid; grid-template-rows: 1fr auto; background: #000; color: #eef3f7; font: 1.125rem/1.45 system-ui, sans-serif; }
+  main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); }
+  main a { display: grid; align-content: center; gap: 1rem; padding: 4rem clamp(1.5rem, 6vw, 6rem); color: inherit; text-decoration: none; }
+  h1 { font-size: clamp(4rem, 9vw, 8.5rem); line-height: 1.45; margin-block: -.12em; letter-spacing: -.035em; }
+  p { max-width: 26rem; text-wrap: pretty; }
+  strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .35em; }
+  a:hover strong { text-decoration-thickness: 4px; }
+  a:focus-visible { outline: 3px solid; outline-offset: -8px; }
+  .lived { background: #e2394a; color: #14060a; }
+  .lived h1 { font-weight: 800; }
+  .magpie { background: #050609; }
+  .magpie h1 { font-weight: 600; width: fit-content; background: linear-gradient(100deg, #2be3c4, #3a7bff 45%, #9a5cff); background-clip: text; color: transparent; }
+  footer { display: flex; gap: 1.5rem; padding: 1rem clamp(1.5rem, 6vw, 6rem); font-size: 1rem; }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <a class="lived" href="lived/">
+    <h1>LIVED</h1>
+    <p>You are an alien, everyone on the ship is broken, and you are good at mending. About twenty minutes, with keyboard, mouse, touch or gamepad.</p>
+    <strong>Play LIVED</strong>
+  </a>
+  <a class="magpie" href="magpie/">
+    <h1>Magpie</h1>
+    <p>You stole the finest ship ever built, and everything loose in space is ammunition. About twenty minutes, with mouse and keyboard or gamepad.</p>
+    <strong>Play Magpie</strong>
+  </a>
+</main>
+<footer><a href="https://github.com/bogdan-d/slop-games">Source code</a><a href="licenses.txt">Licences</a></footer>
+</body>
+</html>
