@@ -1,0 +1,17 @@
+{
+  "name": "lived",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node build.mjs --serve",
+    "build": "tsc && node build.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/b612-mono": "^6.0.0",
+    "@fontsource/eb-garamond": "^6.0.0",
+    "@fontsource/jost": "^6.0.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  }
+}
