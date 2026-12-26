@@ -11,8 +11,9 @@
   --edge: clamp(16px, 3.2vmin, 84px);
   color: var(--bone);
   font: 500 clamp(16px, 1.6vmin, 36px)/1.35 'Saira Variable', system-ui, sans-serif;
-  font-stretch: 78%;
 }
+/* Not beside `font` above: the minifier would fold it into the shorthand, where a percentage is invalid, and lose the whole font. */
+body { font-stretch: 78%; }
 * { box-sizing: border-box; margin: 0; }
 html, body { height: 100%; overflow: hidden; background: var(--ink); user-select: none; }
 body > canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
