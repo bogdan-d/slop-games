@@ -1,7 +1,7 @@
 import { EFFECTS, LOOPS, variations } from './effects.ts';
 import { INSTRUMENTS, notesOf } from './instruments.ts';
 import { Music } from './music.ts';
-import { chapel, LOOP, LOOP_FROM, studio, type Sample } from './synth.ts';
+import { chapel, connectBend, LOOP, LOOP_FROM, studio, type Sample } from './synth.ts';
 
 export type Sfx =
   // guns
@@ -150,7 +150,7 @@ export class Sound {
       const source = new AudioBufferSourceNode(ctx, { buffer, loop: true, loopStart: LOOP_FROM, loopEnd: LOOP_FROM + LOOP });
       const volume = new GainNode(ctx, { gain: 0 });
       source.connect(volume).connect(new StereoPannerNode(ctx)).connect(mix.effectsDry);
-      if (source.detune) mix.bend.connect(source.detune);
+      connectBend(source, mix.bend);
       source.start(0, LOOP_FROM);
       return { source, volume, level };
     });
@@ -205,8 +205,7 @@ export class Sound {
 
     this.voices.push({ source, volume, loud, start: now, end: now + seconds / speed });
     if (space) panner.connect(new GainNode(ctx, { gain: space })).connect(rig.effectsWet);
-    // Safari cannot detune samples. There, slow motion only muffles.
-    if (source.detune) rig.bend.connect(source.detune);
+    connectBend(source, rig.bend);
     const dip = 1 - duck * Math.min(1, force * this.volume.effects);
     if (dip < rig.duck.gain.value) rig.duck.gain.cancelScheduledValues(now).setTargetAtTime(dip, now, 0.015).setTargetAtTime(1, now + 0.25, 0.4);
   }

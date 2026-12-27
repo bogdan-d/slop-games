@@ -45,6 +45,18 @@ export interface Sample {
   gain: number;
 }
 
+/** The shared pitch control would otherwise keep every finished note and effect alive in Firefox. */
+export function connectBend(source: AudioBufferSourceNode, bend: AudioNode): void {
+  const { detune } = source;
+  if (!detune) return; // Without sample detuning, slow motion only muffles.
+  bend.connect(detune);
+  // Chromium can report the end of a scheduled stop twice.
+  source.addEventListener('ended', () => {
+    bend.disconnect(detune);
+    source.disconnect();
+  }, { once: true });
+}
+
 /** Everything that hisses or beats repeats after this long, so any two seconds of a steady sound loop without a seam. */
 export const LOOP = 2;
 /** Attack and filters have settled by now. */

@@ -2,7 +2,7 @@ import { INSTRUMENTS, type Instrument } from './instruments.ts';
 import { barsOf, notesAt, semitones, type Part, type Tune } from './notation.ts';
 import { TRACKS } from './score.ts';
 import type { Track } from './sound.ts';
-import { LOOP, LOOP_FROM, type Sample } from './synth.ts';
+import { connectBend, LOOP, LOOP_FROM, type Sample } from './synth.ts';
 
 /** Notes are booked this many seconds early, so slow frames and throttled background tabs cannot starve the music. */
 const AHEAD = 1.2;
@@ -141,7 +141,7 @@ export class Music {
       loopStart: start + LOOP_FROM,
       loopEnd: start + LOOP_FROM + LOOP,
     });
-    if (source.detune) bend.connect(source.detune);
+    connectBend(source, bend);
     const level = sample.gain * part.gain * force * (0.94 + Math.random() * 0.06);
     const gain = new GainNode(ctx, { gain: voice.attack ? 0 : level });
     if (voice.attack) gain.gain.setValueAtTime(0, time).linearRampToValueAtTime(level, time + voice.attack);
